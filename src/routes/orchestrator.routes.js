@@ -6,7 +6,7 @@ const router = express.Router();
 // Comprobar el estado del microservicio
 router.get('/health', controller.health);
 
-// Adquirir y almacenar una nueva muestra
+// Ejecutar el flujo completo: adquisición y predicción
 router.post('/executions', controller.executions);
 
 module.exports = router;

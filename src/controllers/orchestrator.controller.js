@@ -1,3 +1,5 @@
+const orchestratorService = require('../services/orchestrator.service');
+
 function health(req, res) {
 
     res.status(200).json({
@@ -7,13 +9,18 @@ function health(req, res) {
 }
 
 async function executions(req, res) {
+    try {
+        // Obtener las features
+        const result = await orchestratorService.runExecution();
 
-    res.status(200).json({
-        "dataId": "6772c1f3e2a0b12345678901",
-        "predictionId": "ab98fa03c1d0e12345678901",
-        "prediction": 132.7,
-        "timestamp": "2025-11-19T10:00:02.123Z"
-    })
+        res.status(200).json(result);
+
+    } catch (error) {
+        console.error(error);
+        return res.status(502).json({
+            message: error.message
+        });
+    }
 }
 
 module.exports = {
