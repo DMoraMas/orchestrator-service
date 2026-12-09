@@ -10,7 +10,7 @@ function health(req, res) {
 
 async function executions(req, res) {
     try {
-        // Obtener las features
+        // Funcion que gestiona la llamada de acquisition y prediction, devolviendo el resultado que necesitamos
         const result = await orchestratorService.runExecution();
 
         res.status(200).json(result);
